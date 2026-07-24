@@ -1,27 +1,10 @@
 /* eslint-disable @typescript-eslint/no-explicit-any */
 import { IPost } from "@/lib/types";
+import { getMyPosts } from "../_actions/myPostsActions";
 import { MyPostCard } from "./MyPostCard";
 
 export async function MyPostsList() {
-  const result = {
-    success: true,
-    data: [
-      {
-        id: "1",
-        title: "My Post 1",
-        content: "This is the content of my post 1.",
-        thumbnail: "https://via.placeholder.com/150",
-        isFeatured: true,
-        status: "DRAFT",
-        tags: ["tag1", "tag2"],
-        views: 100,
-        isPremium: false,
-        authorId: "1",
-        createdAt: new Date().toISOString(),
-        updatedAt: new Date().toISOString(),
-      }
-    ]
-  };
+  const result = await getMyPosts();
 
   if (!result.success || !result.data?.length) {
     return (
